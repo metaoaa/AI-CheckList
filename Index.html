@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI 工具白名單（整合版） - 最終同步版</title>
+  <style>
+    body {font-family:"Microsoft JhengHei",Arial,sans-serif;background:#f7f9fc;color:#1a1a1a;line-height:1.7;padding:15px;margin:0;}
+    h1 {text-align:center;color:#2c3e50;margin:10px 0 5px;font-size:1.8em;}
+    .update {text-align:center;color:#7f8c8d;font-size:0.9em;margin-bottom:20px;}
+    .container {max-width:1450px;margin:auto;background:white;padding:20px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,0.1);}
+    .category {margin-bottom:30px;border:1px solid #e0e0e0;border-radius:10px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.06);}
+    .cat-header {background:#3498db;color:white;padding:15px 20px;font-weight:bold;font-size:1.12em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background 0.25s;}
+    .cat-header:hover {background:#2980b9;}
+    .cat-header::after {content:"";width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid white;transition:transform .25s;}
+    .cat-header.collapsed::after {transform:rotate(-90deg);}
+    .cat-body {padding:0;display:block;overflow-x:auto;}
+    .cat-body.collapsed {display:none;}
+    table {width:100%;min-width:950px;border-collapse:collapse;font-size:0.94em;}
+    th, td {padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #eee;}
+    th {background:#f8f9fa;font-weight:bold;position:sticky;top:0;z-index:10;box-shadow:0 2px 3px -1px rgba(0,0,0,0.06);}
+    tr:hover {background:#f5f8ff;}
+    
+    /* 精確欄寬鎖定 */
+    th:nth-child(1), td:nth-child(1) {width:24%; min-width:180px;} /* 工具名稱 */
+    th:nth-child(2), td:nth-child(2) {width:11%; min-width:90px; text-align:center;} /* 狀態 */
+    th:nth-child(3), td:nth-child(3) {width:38%; min-width:280px;} /* 備註 */
+    th:nth-child(4), td:nth-child(4) {width:9%; min-width:80px; text-align:center;} /* 已測試 */
+    th:nth-child(5), td:nth-child(5) {width:18%; min-width:160px;} /* 評價 */
+
+    .status {font-weight:bold;white-space:nowrap;display:inline-block;padding:3px 8px;border-radius:4px;font-size:0.88em;}
+    .allow {background:#d4edda;color:#155724;}
+    .conditional {background:#fff3cd;color:#856404;}
+    .note {font-size:0.88em;color:#555;line-height:1.5;}
+    .test-col {text-align:center;}
+    .test-checkbox {transform:scale(1.5);cursor:pointer;}
+    .review-input {width:100%;min-height:58px;padding:10px;border:1px solid #ced4da;border-radius:6px;font-size:0.92em;resize:vertical;box-sizing:border-box;transition:border 0.2s;}
+    .review-input:focus {outline:none;border-color:#3498db;box-shadow:0 0 0 3px rgba(52,152,219,0.2);}
+    a.tool-link {color:#3498db;text-decoration:none;font-weight:600;}
+    a.tool-link:hover {text-decoration:underline;}
+    .no-link {color:#95a5a6;font-style:italic;font-weight:normal;}
+    .footer {margin-top:40px;padding:18px;font-size:0.82em;color:#95a5a6;text-align:center;border-top:1px solid #eee;line-height:1.6;}
+  </style>
+</head>
+<body>
+
+  <h1>📋 AI 工具白名單（整合版）</h1>
+  <div class="update">更新日期：2023年10月23日</div>
+
+  <div class="container">
+
+    <!-- 🎬 影音（視覺生成與聲音） -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">🎬 影音（視覺生成與聲音）</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://deepmind.google/models/veo/" class="tool-link" target="_blank">Veo (Powered by Google)</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-0-check"></td><td><textarea class="review-input" placeholder="輸入測試結果..." oninput="saveData()" data-id="video-0"></textarea></td></tr>
+            <tr><td><a href="https://runwayml.com/" class="tool-link" target="_blank">Runway</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-1-check"></td><td><textarea class="review-input" data-id="video-1"></textarea></td></tr>
+            <tr><td><a href="https://app.klingai.com/cn/" class="tool-link" target="_blank">可靈AI (Powered by 快手)</a></td><td class="status conditional">！有條件使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-2-check"></td><td><textarea class="review-input" data-id="video-2"></textarea></td></tr>
+            <tr><td><a href="https://flux1.ai/" class="tool-link" target="_blank">Flux</a></td><td class="status conditional">！有條件使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-3-check"></td><td><textarea class="review-input" data-id="video-3"></textarea></td></tr>
+            <tr><td><a href="https://jimeng.jianying.com/ai-tool/home" class="tool-link" target="_blank">即梦AI (Powered by 脸萌科技)</a></td><td class="status conditional">！有條件使用</td><td class="note">避免輸入TVB版權內容，因可能被該工具挪用</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-4-check"></td><td><textarea class="review-input" data-id="video-4"></textarea></td></tr>
+            <tr><td><a href="https://www.topazlabs.com/" class="tool-link" target="_blank">Topaz Labs</a></td><td class="status conditional">！有條件使用</td><td class="note">須用Pro付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-5-check"></td><td><textarea class="review-input" data-id="video-5"></textarea></td></tr>
+            <tr><td><span class="no-link">Ad-Lib Studio</span></td><td class="status conditional">！有條件使用</td><td class="note">作內部廣告管理及分析</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-6-check"></td><td><textarea class="review-input" data-id="video-6"></textarea></td></tr>
+            <tr><td><a href="https://www.adobe.com/products/premiere.html" class="tool-link" target="_blank">Adobe Premiere</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-7-check"></td><td><textarea class="review-input" data-id="video-7"></textarea></td></tr>
+            <tr><td><a href="https://www.minimaxi.com/" class="tool-link" target="_blank">Minimax</a></td><td class="status conditional">！有條件使用</td><td class="note">須選擇付費計劃，避免輸入TVB版權內容，因可能被該工具挪用</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-8-check"></td><td><textarea class="review-input" data-id="video-8"></textarea></td></tr>
+            <tr><td><a href="https://www.heygen.com/" class="tool-link" target="_blank">Heygen</a></td><td class="status conditional">！有條件使用</td><td class="note">須持有有效帳戶</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-9-check"></td><td><textarea class="review-input" data-id="video-9"></textarea></td></tr>
+            <tr><td><a href="https://www.movavi.com/" class="tool-link" target="_blank">movavi</a></td><td class="status conditional">！有條件使用</td><td class="note">作內部商業使用，但需購買Business License</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-10-check"></td><td><textarea class="review-input" data-id="video-10"></textarea></td></tr>
+            <tr><td><a href="https://www.freepik.com/ai" class="tool-link" target="_blank">Freepik</a></td><td class="status conditional">！有條件使用</td><td class="note">須選擇付費計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-11-check"></td><td><textarea class="review-input" data-id="video-11"></textarea></td></tr>
+            <tr><td><a href="https://sora.com/" class="tool-link" target="_blank">Sora</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-12-check"></td><td><textarea class="review-input" data-id="video-12"></textarea></td></tr>
+            <tr><td><a href="https://www.hedra.com/" class="tool-link" target="_blank">Hedra</a></td><td class="status conditional">！有條件使用</td><td class="note">須選擇付費計劃，避免輸入TVB版權內容</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-13-check"></td><td><textarea class="review-input" data-id="video-13"></textarea></td></tr>
+            <tr><td><a href="https://www.moonvalley.com/" class="tool-link" target="_blank">MOONVALLEY</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-14-check"></td><td><textarea class="review-input" data-id="video-14"></textarea></td></tr>
+            <tr><td><a href="https://www.vidu.com/" class="tool-link" target="_blank">Vidu</a></td><td class="status conditional">！有條件使用</td><td class="note">須提供使用計劃，避免含 TVB 商業內容</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-15-check"></td><td><textarea class="review-input" data-id="video-15"></textarea></td></tr>
+            <tr><td><a href="https://magiclight.ai/" class="tool-link" target="_blank">MagicLight</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-16-check"></td><td><textarea class="review-input" data-id="video-16"></textarea></td></tr>
+            <tr><td><a href="https://app.pixverse.ai/" class="tool-link" target="_blank">PixVerse</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-17-check"></td><td><textarea class="review-input" data-id="video-17"></textarea></td></tr>
+            <tr><td><a href="https://tenak.ai/en" class="tool-link" target="_blank">Tenak</a></td><td class="status conditional">！有條件使用</td><td class="note">須選擇付費計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-18-check"></td><td><textarea class="review-input" data-id="video-18"></textarea></td></tr>
+            <tr><td><a href="https://filmora.wondershare.com/" class="tool-link" target="_blank">Filmora</a></td><td class="status conditional">！有條件使用</td><td class="note">須購買商業方案，避免使用Filmora內建音樂曲目和音效</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="video-19-check"></td><td><textarea class="review-input" data-id="video-19"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 🎨 圖像（設計與繪圖） -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">🎨 圖像（設計與繪圖）</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.krea.ai/" class="tool-link" target="_blank">Krea</a></td><td class="status conditional">！有條件使用</td><td class="note">須用Private Model的付費計劃，避免公開輸入內容，避免輸入TVB版權內容</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-0-check"></td><td><textarea class="review-input" data-id="image-0"></textarea></td></tr>
+            <tr><td><a href="https://www.canva.com/magic/" class="tool-link" target="_blank">Canva</a></td><td class="status conditional">！有條件使用</td><td class="note">避免使用Pro Content，Pro Music，Popular Music，Branded Content，Disney Content</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-1-check"></td><td><textarea class="review-input" data-id="image-1"></textarea></td></tr>
+            <tr><td><a href="https://www.midjourney.com/" class="tool-link" target="_blank">Midjourney</a></td><td class="status conditional">！有條件使用</td><td class="note">避免輸入TVB版權內容，因可能被該工具挪用</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-2-check"></td><td><textarea class="review-input" data-id="image-2"></textarea></td></tr>
+            <tr><td><a href="https://www.adobe.com/products/photoshop.html" class="tool-link" target="_blank">Adobe Photoshop</a></td><td class="status conditional">！有條件使用</td><td class="note">避免使用 試用版，評估版，不得轉售版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-3-check"></td><td><textarea class="review-input" data-id="image-3"></textarea></td></tr>
+            <tr><td><a href="https://higgsfield.ai/" class="tool-link" target="_blank">Higgstfield</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-4-check"></td><td><textarea class="review-input" data-id="image-4"></textarea></td></tr>
+            <tr><td><a href="https://lumalabs.ai/" class="tool-link" target="_blank">Luma</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-5-check"></td><td><textarea class="review-input" data-id="image-5"></textarea></td></tr>
+            <tr><td><a href="https://openart.ai/" class="tool-link" target="_blank">Openart</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-6-check"></td><td><textarea class="review-input" data-id="image-6"></textarea></td></tr>
+            <tr><td><a href="https://app.lupaupscaler.com/" class="tool-link" target="_blank">Lupa</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-7-check"></td><td><textarea class="review-input" data-id="image-7"></textarea></td></tr>
+            <tr><td><a href="https://magnific.ai/" class="tool-link" target="_blank">Magnific</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-8-check"></td><td><textarea class="review-input" data-id="image-8"></textarea></td></tr>
+            <tr><td><a href="https://ainanobanana.io/" class="tool-link" target="_blank">Nano Banana</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-9-check"></td><td><textarea class="review-input" data-id="image-9"></textarea></td></tr>
+            <tr><td><a href="https://www.lovart.ai/" class="tool-link" target="_blank">Lovart</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-10-check"></td><td><textarea class="review-input" data-id="image-10"></textarea></td></tr>
+            <tr><td><a href="https://app.reve.com/" class="tool-link" target="_blank">Reve</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="image-11-check"></td><td><textarea class="review-input" data-id="image-11"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 🎵 音樂生成與處理 -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">🎵 音樂生成與處理</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://moises.ai/" class="tool-link" target="_blank">Moises App</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-0-check"></td><td><textarea class="review-input" data-id="music-0"></textarea></td></tr>
+            <tr><td><a href="https://ttsmaker.com/" class="tool-link" target="_blank">TTS Maker</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-1-check"></td><td><textarea class="review-input" data-id="music-1"></textarea></td></tr>
+            <tr><td><span class="no-link">Apollo</span></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-2-check"></td><td><textarea class="review-input" data-id="music-2"></textarea></td></tr>
+            <tr><td><a href="https://www.minimaxi.com/audio" class="tool-link" target="_blank">海螺語音</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-3-check"></td><td><textarea class="review-input" data-id="music-3"></textarea></td></tr>
+            <tr><td><a href="https://suno.com/" class="tool-link" target="_blank">Suno</a></td><td class="status conditional">！有條件使用</td><td class="note">須用Pro/Premiere付費版</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-4-check"></td><td><textarea class="review-input" data-id="music-4"></textarea></td></tr>
+            <tr><td><a href="https://www.aimusicgen.ai/" class="tool-link" target="_blank">AI Music Generator</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-5-check"></td><td><textarea class="review-input" data-id="music-5"></textarea></td></tr>
+            <tr><td><a href="https://subanana.com/zh-HK" class="tool-link" target="_blank">Subanana</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-6-check"></td><td><textarea class="review-input" data-id="music-6"></textarea></td></tr>
+            <tr><td><a href="https://sync.so/" class="tool-link" target="_blank">sync.so</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-7-check"></td><td><textarea class="review-input" data-id="music-7"></textarea></td></tr>
+            <tr><td><a href="https://www.mureka.ai/" class="tool-link" target="_blank">Mureka</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費計劃，避免輸入TVB版權內容</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-8-check"></td><td><textarea class="review-input" data-id="music-8"></textarea></td></tr>
+            <tr><td><a href="https://www.easeus.com/" class="tool-link" target="_blank">EaseUS</a></td><td class="status conditional">！有條件使用</td><td class="note">避免輸入TVB版權內容</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="music-9-check"></td><td><textarea class="review-input" data-id="music-9"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 📝 文字處理與語音轉寫 -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">📝 文字處理與語音轉寫</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://www.deepseek.com/" class="tool-link" target="_blank">DeepSeek</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-0-check"></td><td><textarea class="review-input" data-id="text-0"></textarea></td></tr>
+            <tr><td><a href="https://www.csubtitle.com/" class="tool-link" target="_blank">cSubtitle</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-1-check"></td><td><textarea class="review-input" data-id="text-1"></textarea></td></tr>
+            <tr><td><a href="https://srtgen.com/" class="tool-link" target="_blank">SrtGen</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-2-check"></td><td><textarea class="review-input" data-id="text-2"></textarea></td></tr>
+            <tr><td><a href="https://www.subeasy.ai" class="tool-link" target="_blank">SubEasy</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-3-check"></td><td><textarea class="review-input" data-id="text-3"></textarea></td></tr>
+            <tr><td><a href="https://srtgen.com/" class="tool-link" target="_blank">SrtGen</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-4-check"></td><td><textarea class="review-input" data-id="text-4"></textarea></td></tr>
+            <tr><td><a href="https://openai.com/index/whisper/" class="tool-link" target="_blank">Whisper AI</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-5-check"></td><td><textarea class="review-input" data-id="text-5"></textarea></td></tr>
+            <tr><td><a href="https://www.asiabots.com/" class="tool-link" target="_blank">Asiabots</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-6-check"></td><td><textarea class="review-input" data-id="text-6"></textarea></td></tr>
+            <tr><td><a href="https://cantonese.ai/" class="tool-link" target="_blank">Cantonese.ai</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-7-check"></td><td><textarea class="review-input" data-id="text-7"></textarea></td></tr>
+            <tr><td><a href="https://gamma.app/" class="tool-link" target="_blank">Gamma</a></td><td class="status conditional">！有條件使用</td><td class="note">作商業內部使用</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-8-check"></td><td><textarea class="review-input" data-id="text-8"></textarea></td></tr>
+            <tr><td><a href="https://www.volcengine.com/product/voice-tech" class="tool-link" target="_blank">火山引擎 - 語音轉寫</a></td><td class="status conditional">！有條件使用</td><td class="note">使用音頻轉換</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-9-check"></td><td><textarea class="review-input" data-id="text-9"></textarea></td></tr>
+            <tr><td><a href="https://notebooklm.google.com/" class="tool-link" target="_blank">NotebookLM</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="text-10-check"></td><td><textarea class="review-input" data-id="text-10"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 🤖 AI 助手 -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">🤖 AI 助手</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://copilot.microsoft.com/" class="tool-link" target="_blank">Microsoft Copilot</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-0-check"></td><td><textarea class="review-input" data-id="ai-0"></textarea></td></tr>
+            <tr><td><a href="https://poe.com/" class="tool-link" target="_blank">Poe</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-1-check"></td><td><textarea class="review-input" data-id="ai-1"></textarea></td></tr>
+            <tr><td><a href="https://chatgpt.com/" class="tool-link" target="_blank">ChatGPT</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-2-check"></td><td><textarea class="review-input" data-id="ai-2"></textarea></td></tr>
+            <tr><td><a href="https://gemini.google.com/" class="tool-link" target="_blank">Gemini</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-3-check"></td><td><textarea class="review-input" data-id="ai-3"></textarea></td></tr>
+            <tr><td><a href="https://grok.x.ai/" class="tool-link" target="_blank">Grok</a></td><td class="status conditional">！有條件使用</td><td class="note">避免輸入TVB版權內容，因可能被該工具挪用</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-4-check"></td><td><textarea class="review-input" data-id="ai-4"></textarea></td></tr>
+            <tr><td><a href="https://www.perplexity.ai/" class="tool-link" target="_blank">Perplexity</a></td><td class="status conditional">！有條件使用</td><td class="note">須用Enterprise Pro付費計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-5-check"></td><td><textarea class="review-input" data-id="ai-5"></textarea></td></tr>
+            <tr><td><a href="https://claude.ai/" class="tool-link" target="_blank">Claude</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-6-check"></td><td><textarea class="review-input" data-id="ai-6"></textarea></td></tr>
+            <tr><td><a href="https://yuanbao.tencent.com/" class="tool-link" target="_blank">騰訊元寶</a></td><td class="status conditional">！有條件使用</td><td class="note">設置數學管理中關閉體驗化優化計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-7-check"></td><td><textarea class="review-input" data-id="ai-7"></textarea></td></tr>
+            <tr><td><a href="https://www.genspark.ai/" class="tool-link" target="_blank">Genspark</a></td><td class="status conditional">！有條件使用</td><td class="note">須用付費計劃</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="ai-8-check"></td><td><textarea class="review-input" data-id="ai-8"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 🔗 AI 整合與自動化 -->
+    <div class="category">
+      <div class="cat-header" onclick="toggle(this)">🔗 AI 整合與自動化</div>
+      <div class="cat-body">
+        <table>
+          <thead><tr><th>工具名稱</th><th>使用狀態</th><th>備註/限制</th><th>已測試</th><th>評價 / 備註</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://n8n.io/" class="tool-link" target="_blank">n8n</a></td><td class="status conditional">！有條件使用</td><td class="note">作內部自動化工作流程</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="integrate-0-check"></td><td><textarea class="review-input" data-id="integrate-0"></textarea></td></tr>
+            <tr><td><a href="https://dify.ai/" class="tool-link" target="_blank">dify.ai</a></td><td class="status conditional">！有條件使用</td><td class="note">作內部開發應用程式</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="integrate-1-check"></td><td><textarea class="review-input" data-id="integrate-1"></textarea></td></tr>
+            <tr><td><a href="https://dun.163.com/" class="tool-link" target="_blank">網易易盾</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="integrate-2-check"></td><td><textarea class="review-input" data-id="integrate-2"></textarea></td></tr>
+            <tr><td><a href="https://www.trae.ai/" class="tool-link" target="_blank">TRAE</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="integrate-3-check"></td><td><textarea class="review-input" data-id="integrate-3"></textarea></td></tr>
+            <tr><td><a href="https://www.notion.com/product/ai" class="tool-link" target="_blank">Notion AI</a></td><td class="status allow">✓ 可使用</td><td class="note">無</td><td class="test-col"><input type="checkbox" class="test-checkbox" onchange="saveData()" data-id="integrate-4-check"></td><td><textarea class="review-input" data-id="integrate-4"></textarea></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p><strong>✓ 可使用</strong>：工具已獲批准，可直接使用。</p>
+      <p><strong>！有條件使用</strong>：工具需符合特定條件方可使用，例如提供使用計劃、購買授權、避免 TVB 商業內容等。</p>
+      <p>本「白名單」不時更新，僅以最新版本為準。點擊工具名稱可快速訪問官方網站（若無連結，則為內部/開發中工具）。</p>
+    </div>
+
+  </div>
+
+  <script>
+    function toggle(e) { e.classList.toggle("collapsed"); e.nextElementSibling.classList.toggle("collapsed"); }
+    function saveData() {
+      const data = {};
+      document.querySelectorAll('.review-input').forEach(i => data[i.dataset.id] = i.value);
+      document.querySelectorAll('.test-checkbox').forEach(c => data[c.dataset.id] = c.checked);
+      localStorage.setItem('aiToolChecklist_Final_Sync', JSON.stringify(data));
+    }
+    window.onload = () => {
+      const s = localStorage.getItem('aiToolChecklist_Final_Sync');
+      if (s) { const d = JSON.parse(s);
+        document.querySelectorAll('.review-input').forEach(i => { if (d[i.dataset.id] !== undefined) i.value = d[i.dataset.id]; });
+        document.querySelectorAll('.test-checkbox').forEach(c => { if (d[c.dataset.id] !== undefined) c.checked = d[c.dataset.id]; });
+      }
+    };
+  </script>
+
+</body>
+</html>
